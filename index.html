@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petualangan Seni Budaya</title>
+<style>
+:root{--card:#fff;--ink:#1b1b3a;--acc:#ff9f1c;--ok:#12a150;--bad:#e5484d;--pri:#6c3cff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#241e5a;--ink:#fff}}
+:root[data-theme="dark"]{--card:#241e5a;--ink:#fff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0;overflow:hidden;background:#0b0830;font-family:"Trebuchet MS","Comic Sans MS",system-ui,sans-serif;color:var(--ink);touch-action:none;user-select:none;-webkit-user-select:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+#home{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));right:62px;width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:#000a;font-size:21px;cursor:pointer;z-index:7;display:none}
+#hc{position:fixed;inset:0;background:#0a0630aa;display:none;align-items:center;justify-content:center;z-index:8;padding:12px}
+#hc .bx{background:var(--card);color:var(--ink);border-radius:22px;padding:18px 22px;max-width:380px;text-align:center;border:3px solid #fff}
+#hc h2{margin:0 0 6px}#hc p{margin:6px 0 10px}
+#mute{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));right:8px;width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:#000a;font-size:21px;cursor:pointer;z-index:5}
+.c{position:fixed;display:none;align-items:flex-end;justify-content:space-between;box-sizing:border-box;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));pointer-events:none;z-index:3}
+.c div{display:flex;gap:12px}
+.b{pointer-events:auto;width:84px;height:84px;border-radius:50%;border:4px solid #fff;background:#ffffff44;color:#fff;font-size:34px;font-weight:700;touch-action:none}
+.sm .b{width:60px;height:60px;font-size:24px;border-width:3px}
+.b:active{background:#ffffff99}
+#toast{position:fixed;top:18%;left:50%;transform:translateX(-50%);background:#000c;color:#fff;padding:10px 22px;border-radius:20px;font-size:clamp(15px,3vw,24px);display:none;z-index:6;text-align:center;max-width:90%}
+#ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0a063055;padding:12px;overflow:auto;z-index:4}
+#ov.h{display:none}
+#card{background:var(--card);color:var(--ink);border-radius:28px;padding:20px 26px;max-width:900px;width:100%;max-height:96%;overflow:auto;box-shadow:0 10px 0 #0005;text-align:center;border:5px solid var(--acc);touch-action:pan-y}
+#card h1{margin:4px 0;font-size:clamp(24px,5vw,46px);color:var(--pri)}
+#card h2{margin:6px 0;font-size:clamp(20px,3.6vw,36px)}
+#card p{font-size:clamp(14px,2.2vw,22px);margin:6px 0}
+.rk{animation:fl 2.4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px) rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){.rk{animation:none}}
+.modes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.mode{flex:1 1 200px;padding:10px;border-radius:16px;border:3px solid var(--pri);background:transparent;color:var(--ink);font-size:clamp(15px,2.4vw,22px);font-weight:700;cursor:pointer;font-family:inherit}
+.mode.sel{background:var(--pri);color:#fff}
+.mode small{display:block;font-weight:400;font-size:.75em}
+input,textarea{width:100%;box-sizing:border-box;margin:5px 0;padding:12px;font-size:clamp(16px,2.4vw,22px);border-radius:14px;border:3px solid #b8aaff;background:#fff;color:#1b1b3a;font-family:inherit;user-select:text;-webkit-user-select:text}
+.btn{margin:8px 4px;padding:13px 24px;font-size:clamp(16px,2.8vw,26px);font-weight:700;border-radius:20px;border:0;background:var(--acc);color:#2a1500;box-shadow:0 5px 0 #b8680a;cursor:pointer;font-family:inherit}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b8680a}
+.btn.s{background:var(--pri);color:#fff;box-shadow:0 5px 0 #4222b3}
+.opt{display:block;width:100%;margin:8px 0;padding:13px 16px;font-size:clamp(17px,3vw,30px);border-radius:16px;border:3px solid var(--pri);background:transparent;color:var(--ink);font-weight:700;cursor:pointer;text-align:left;font-family:inherit}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.who{font-size:clamp(14px,2.2vw,20px);color:var(--pri);font-weight:700}
+.q{text-align:left}
+.g{color:var(--ok);font-weight:700}.r{color:var(--bad);font-weight:700}
+.shake{animation:sh .4s}
+@keyframes sh{20%{transform:translateX(-12px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+.pbs{display:flex;gap:12px;flex-wrap:wrap}
+.pb{flex:1 1 320px;border:3px solid #8884;border-radius:18px;padding:8px 12px}
+.row{display:flex;align-items:center;gap:8px;margin:5px 0;text-align:left;font-size:clamp(12px,1.9vw,17px)}
+.row b{flex:0 0 36%}
+.bar{flex:1;height:14px;background:#8883;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+.pred{background:var(--pri);color:#fff;border-radius:14px;padding:8px;font-weight:700;font-size:clamp(14px,2.2vw,20px);margin:8px 0}
+#ta{display:none;height:100px;font-size:13px}
+.qv{position:fixed;display:none;align-items:center;justify-content:center;background:#0a063088;padding:8px;box-sizing:border-box;overflow:auto;z-index:4;touch-action:pan-y}
+.qc{background:var(--card);color:var(--ink);border-radius:22px;padding:12px 16px;width:100%;max-height:100%;overflow:auto;box-shadow:0 6px 0 #0005;text-align:center;border:4px solid var(--acc)}
+.qc h2{margin:4px 0;font-size:clamp(15px,2.4vw,26px)}.qc p{font-size:clamp(12px,1.6vw,18px);margin:4px 0}
+.qc .opt{margin:5px 0;padding:8px 12px;font-size:clamp(13px,1.9vw,22px)}.qc .btn{padding:8px 16px;font-size:clamp(14px,2vw,20px)}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<button id="mute" aria-label="Suara">🔊</button><button id="home" aria-label="Kembali ke Home" title="Kembali ke Home">🏠</button>
+<div id="hc"><div class="bx"><h2>🏠 Kembali ke Home?</h2><p>Permainan akan berhenti dan kemajuan saat ini tidak disimpan.</p><button class="btn" id="hy">Ya, ke Home</button><button class="btn" id="hn" style="background:#ddd;box-shadow:0 5px 0 #999">Lanjut Main</button></div></div>
+<div class="c" id="c0"><div><button class="b" data-p="0" data-k="l" aria-label="Kiri">◀</button><button class="b" data-p="0" data-k="r" aria-label="Kanan">▶</button></div><button class="b" data-p="0" data-k="j" aria-label="Lompat">▲</button></div>
+<div class="c" id="c1"><div><button class="b" data-p="1" data-k="l" aria-label="Kiri">◀</button><button class="b" data-p="1" data-k="r" aria-label="Kanan">▶</button></div><button class="b" data-p="1" data-k="j" aria-label="Lompat">▲</button></div>
+<div class="qv" id="qv0"><div id="qc0" class="qc"></div></div><div class="qv" id="qv1"><div id="qc1" class="qc"></div></div>
+<div id="toast"></div>
+<div id="ov"><div id="card"></div></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cv=$("#cv"),cx=cv.getContext("2d");
+const PC=["#ff3d7f","#1ea7ff"];
+let W,H,S,OY,DPR=1,VP=[];
+
+/* ---------- AUDIO ---------- */
+let AC,mute=false,bgmT,stp=0;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume()}
+function tone(f,d,t,v,f2){if(mute||!AC)return;const n=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=t||"square";o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(v||.07,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(n+d)}
+const mf=m=>440*Math.pow(2,(m-69)/12);
+const MEL=[0,4,7,12,9,7,4,7,5,9,12,17,14,12,9,12,7,11,14,19,17,14,11,14,4,7,12,16,12,7,4,0];
+function bgm(){clearInterval(bgmT);bgmT=setInterval(()=>{if(mute||!AC)return;const b=[60,62,57][lv]||60;tone(mf(b+MEL[stp%32]),.12,"square",.03);if(stp%4===0)tone(mf(b-24+[0,5,7,5][(stp>>3)%4]),.3,"triangle",.07);stp++},140)}
+const sfx={jump(){tone(300,.15,"square",.06,720)},coin(){tone(988,.08);setTimeout(()=>tone(1319,.2),80)},win(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.2),i*110))},hurt(){tone(300,.3,"sawtooth",.09,80)},stomp(){tone(200,.12,"square",.09,500)}};
+function say(t){if(mute)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.95;u.pitch=1.3;speechSynthesis.speak(u)}catch(e){}}
+$("#mute").onclick=()=>{mute=!mute;$("#mute").textContent=mute?"🔇":"🔊";if(mute)try{speechSynthesis.cancel()}catch(e){}};
+
+/* ---------- DATA ---------- */
+const LV=[
+{n:"Level 1 · Planet Dasar",t:"C1 – Mengingat",w:2700,g:[[0,700],[800,1500],[1610,2700]],p:[[520,300,90],[1010,300,90],[1700,300,90]],m:[],b:[220,380,880,1180,1320,1900,2030,2160,2290,2420],e:[450,1100,1900,2300],c:["#7ee8c7","#2fa88a"],bg:["#14104a","#4a2a8a"]},
+{n:"Level 2 · Galaksi Kreasi",t:"C2 & C3 – Memahami & Menerapkan",w:2800,g:[[0,500],[610,1000],[1110,1500],[1620,2000],[2110,2800]],p:[[1005,300,100]],m:[[525,310,70,25],[1525,310,70,25],[2025,310,70,25]],b:[200,350,700,850,1200,1380,1750,1900,2250,2450],e:[350,850,1300,1800,2300,2600],c:["#ff9ad5","#b83c8e"],bg:["#3a0a5e","#0a6a7a"]},
+{n:"Level 3 · Stasiun Bintang HOTS",t:"C4, C5, C6 – Menganalisis, Mengevaluasi, Mencipta",w:3000,g:[[0,400],[510,800],[910,1200],[1310,1600],[1710,2000],[2110,3000]],p:[[405,300,100],[1200,300,110],[1600,300,110],[2000,300,110]],m:[],b:[220,600,720,980,1100,1400,1800,1900,2300,2500],e:[300,700,1000,1450,1800,2250,2600,2800],c:["#9fb4d6","#4a5878"],bg:["#0a1230","#1d3a5e"]}];
+/* Tingkat kesulitan per level: kecepatan alien, kecepatan platform bergerak, bonus nyawa, label */
+const DF=[{es:.9,ms:50,lb:"⭐ Mudah",bn:1,tip:"Alien berjalan pelan."},{es:1.4,ms:38,lb:"⭐⭐ Sedang",bn:1,tip:"Alien lebih cepat dan platform bergerak lebih gesit."},{es:2,ms:30,lb:"⭐⭐⭐ Sulit",bn:1,tip:"Alien sangat cepat dan jurang lebih banyak. Hati-hati!"}];
+/* Pilihan pertama = jawaban benar (diacak saat tampil). 10 soal per level, urut sesuai kotak yang dibuka. */
+const QS=[[
+["Seni dekoratif adalah kemampuan membuat tampilan suatu objek menjadi …",["cantik dan indah","cepat rusak","menakutkan","sulit dipakai"],"Seni dekoratif adalah kemampuan membuat tampilan suatu objek menjadi cantik dan indah."],
+["Keindahan gambar dekoratif terletak pada komposisi, warna, garis, dan …",["bentuk motifnya","harga bahannya","nama pembuatnya","ukuran kertasnya"],"Keindahan gambar dekoratif terletak pada komposisi, warna, garis, dan bentuk motifnya."],
+["Motif yang banyak dipakai dalam seni dekoratif di Indonesia adalah motif …",["flora atau tumbuhan","kendaraan","mesin","planet"],"Motif flora atau tumbuhan banyak dipakai dalam seni dekoratif di Indonesia."],
+["Seni dekoratif yang meniru bentuk atau figur dari alam disebut seni dekoratif …",["figuratif","geometris","kriya","anyaman"],"Seni dekoratif figuratif meniru bentuk atau figur dari alam."],
+["Seni dekoratif geometris adalah karya seni rupa yang bebas dari …",["peniruan alam","warna","pola","bentuk"],"Seni dekoratif geometris bebas dari peniruan alam, berupa susunan motif, bentuk, atau pola tertentu."],
+["Seni kriya adalah seni yang dihasilkan dengan menggunakan …",["tangan","kaki","mesin pabrik","kamera"],"Seni kriya adalah seni yang dihasilkan menggunakan tangan melalui berbagai media seni."],
+["Istilah seni kriya berasal dari bahasa …",["Sansekerta","Inggris","Arab","Belanda"],"Istilah seni kriya berasal dari bahasa Sansekerta."],
+["Kata Krya dalam bahasa Sansekerta berarti …",["mengerjakan","menggambar","membeli","menyanyi"],"Kata Krya berarti mengerjakan, lalu berkembang menjadi karya, kriya, dan kerja."],
+["Alat yang dipakai untuk membuat tempat pensil dari botol plastik bekas adalah …",["gunting atau cutter","pelubang kertas","palu","kuas cat"],"Alat membuat tempat pensil dari botol plastik adalah gunting atau cutter."],
+["Kertas buffalo untuk membuat pembatas buku digunting menjadi ukuran …",["4 × 11 cm","7 × 7 cm","11 × 11 cm","4 × 4 cm"],"Kertas buffalo untuk pembatas buku digunting berukuran 4 × 11 cm."]
+],[
+["Ciri seni dekoratif yang benar adalah …",["bersifat kegarisan, berpola dan berirama, warna rata","penuh gelap terang seperti foto","tanpa garis sama sekali","warna selalu pudar"],"Seni dekoratif memiliki sifat kegarisan, berpola dan berirama, serta warna yang rata dan sempurna."],
+["Seni dekoratif membantu orang untuk …",["menyampaikan pesan dan mencerna objek yang dibuat","melupakan objek","menutupi pesan","menghindari warna"],"Seni dekoratif membantu menyampaikan pesan dan memudahkan orang mencerna objek yang telah dibuat."],
+["Pada pembatas buku, lubang untuk pita dibuat di bagian …",["atas tengah, memakai pelubang kertas","bawah pojok, memakai gunting","seluruh permukaan, memakai cutter","tidak perlu dilubangi"],"Kertas dilubangi di bagian atas tengah (dengan pelubang kertas), lalu diberi pita dan diikat rapi."],
+["Taplak meja dihias pola kotak dan segitiga yang diulang tanpa meniru alam. Jenis seni dekoratifnya adalah …",["geometris","figuratif","lukisan pemandangan","anyaman"],"Pola yang tidak meniru alam dan berupa susunan bentuk termasuk dekoratif geometris."],
+["Dinding kelas dihias gambar burung, bunga, dan anak sedang bermain. Gambar ini termasuk dekoratif …",["figuratif","geometris","kriya anyaman","daur ulang"],"Gambar manusia dengan kegiatannya, binatang, dan tumbuhan meniru alam, jadi termasuk figuratif."],
+["Menganyam daun kelapa menjadi alas piring mini termasuk seni kriya karena …",["dibuat dengan tangan dari bahan tertentu","dibuat otomatis oleh mesin","hanya berupa gambar","tidak memakai bahan apa pun"],"Seni kriya dihasilkan menggunakan tangan melalui berbagai media, misalnya daun kelapa."],
+["Tempat pensil dari botol plastik bekas termasuk kriya dari bahan …",["daur ulang","kertas","anyaman","tekstil"],"Membuat tempat pensil dari botol plastik bekas adalah contoh kriya dari bahan daur ulang."],
+["Setelah botol bekas dipotong (bagian bawah lebih panjang), langkah berikutnya membuat tempat pensil adalah …",["melapisi botol dengan kertas hvs lalu merapikannya","menempelkan kertas origami sampai tertutup","mengikat pita","melubangi bagian atas"],"Langkah kedua: potongan botol dilapisi kertas hvs, kemudian dirapikan."],
+["Kertas origami 7 × 7 cm dibentuk belah ketupat, lalu kedua sisi berlawanannya digabung dan dilem. Hasilnya berbentuk …",["bulatan","segitiga","persegi panjang","bintang"],"Penggabungan dan pelemman kedua sisi berlawanan membentuk bulatan."],
+["Setelah kertas buffalo dihias, agar hiasannya terlindungi, kertas dilapisi dengan …",["solasi bening sampai semua tertutup rapi","kertas hvs","lem kayu tebal","pita"],"Setelah dihias, kertas dilapisi solasi bening sampai semua tertutup dengan rapi."]
+],[
+["Karya A menggambar bunga mawar dan kupu-kupu. Karya B berisi susunan segitiga dan lingkaran yang berulang. Perbedaan utamanya adalah …",["A meniru alam (figuratif), B bebas dari peniruan alam (geometris)","A geometris, B figuratif","keduanya kriya anyaman","keduanya tidak punya motif"],"Karya yang meniru alam disebut figuratif, sedangkan susunan bentuk dan pola yang bebas dari peniruan alam disebut geometris."],
+["Rina melapisi kertas buffalo dengan solasi bening sebelum dihias. Mengapa urutan ini kurang tepat?",["Hiasan seharusnya dibuat dulu, baru dilapisi agar terlindungi rapi","Solasi tidak boleh dipakai","Kertas buffalo tidak boleh dihias","Pita harus dipasang lebih dulu"],"Urutan yang benar: gunting, hias, lapisi solasi bening, lubangi, lalu pasang pita."],
+["Pada tempat pensil botol bekas, botol dipotong dengan bagian bawah lebih panjang. Fungsi bagian bawah itu adalah …",["menjadi wadah untuk menaruh pensil","menjadi tutup botol","menjadi tali pengikat","menjadi bahan origami"],"Bagian bawah yang lebih panjang dipakai sebagai wadah, lalu dilapisi dan dihias."],
+["Mesin pabrik mencetak ribuan gelas plastik otomatis tanpa sentuhan tangan. Gelas itu bukan seni kriya karena …",["seni kriya dihasilkan menggunakan tangan","gelas tidak bisa dilihat","gelas tidak punya bahan","seni kriya harus berwarna merah"],"Ciri seni kriya: dihasilkan menggunakan tangan melalui berbagai media seni."],
+["Sebuah kain bermotif rumit dan berantakan sehingga orang sulit memahami objeknya. Ciri seni dekoratif yang belum terpenuhi adalah …",["membantu orang mencerna objek yang dibuat","motifnya flora","dibuat dari kain","memakai warna"],"Seni dekoratif seharusnya memudahkan orang mencerna objek dan menyampaikan pesan, lewat komposisi, garis, dan warna yang tertata."],
+["Budi menempelkan origami hanya di separuh botol, sedangkan Sari menempelkannya sampai botol tertutup semua. Yang sesuai langkah pembuatan adalah …",["Sari, karena botol harus tertutup semua","Budi, karena separuh sudah cukup","Keduanya salah, tidak perlu origami","Keduanya benar"],"Langkah keempat: kertas origami ditempelkan sampai botol tertutup semua."],
+["Dina memotong kertas buffalo 20 × 20 cm untuk pembatas buku. Penilaian yang tepat adalah …",["kurang tepat, ukuran seharusnya 4 × 11 cm","sudah tepat","kurang tepat, seharusnya 7 × 7 cm","tidak ada ukurannya"],"Kertas buffalo untuk pembatas buku digunting menjadi 4 × 11 cm, jadi pembatas tetap ramping dan pas di buku."],
+["Pernyataan: Seni dekoratif geometris harus meniru pemandangan alam. Penilaian yang tepat adalah …",["salah, geometris bebas dari peniruan alam","benar, geometris selalu meniru alam","benar, geometris hanya gambar manusia","salah, geometris tidak punya pola"],"Dekoratif geometris bebas dari peniruan alam; yang meniru alam adalah figuratif."],
+["Kamu akan membuat pembatas buku sendiri. Rancangan yang paling lengkap dan benar adalah …",["gunting kertas buffalo 4 × 11 cm, hias bermotif flora, lapisi solasi bening, lubangi atas tengah, pasang pita","lubangi dulu, pasang pita, lalu gunting bentuk acak","hias kertas hvs, tanpa pelapis dan tanpa pita","tempel origami di botol bekas"],"Rancangan yang baik mengikuti langkah: gunting, hias, lapisi, lubangi, beri pita. Motif flora cocok dengan ciri dekoratif Indonesia."],
+["Kamu ingin tempat pensil botol bekas terlihat lebih indah dengan origami 7 × 7 cm. Rancangan terbaik adalah …",["buat bulatan origami berwarna selang-seling, tempel berirama sampai botol tertutup","tempel satu bulatan saja di tengah","tempel origami tanpa melapisi botol dengan hvs","biarkan botol polos tanpa hiasan"],"Botol dilapisi hvs dulu, lalu bulatan origami ditempel sampai tertutup. Warna selang-seling berirama mencerminkan ciri dekoratif."]
+]];
+
+/* ---------- STATE ---------- */
+let PS=[],lv=0,st="menu",T=0,mode="single",T0=0,built=false,tt,parts=[],mcam=0;
+const KM={KeyA:[0,"l"],KeyD:[0,"r"],KeyW:[0,"j"],Space:[0,"j"],ArrowLeft:[1,"l"],ArrowRight:[1,"r"],ArrowUp:[1,"j"]};
+function kset(e,v){if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"||!PS.length)return;const m=KM[e.code];if(!m)return;if(mode==="battle"&&e.code==="Space")return;const p=PS[mode==="single"?0:m[0]];if(!p)return;p.k[m[1]]=v;e.preventDefault()}
+addEventListener("keydown",e=>kset(e,1));addEventListener("keyup",e=>kset(e,0));
+document.querySelectorAll(".b").forEach(b=>{const i=+b.dataset.p,k=b.dataset.k;b.addEventListener("pointerdown",e=>{if(PS[i])PS[i].k[k]=1;e.preventDefault()});["pointerup","pointerleave","pointercancel"].forEach(v=>b.addEventListener(v,()=>{if(PS[i])PS[i].k[k]=0}))});
+const touch=matchMedia("(pointer:coarse)").matches||navigator.maxTouchPoints>0;
+function layout(){DPR=devicePixelRatio||1;const w=innerWidth,h=innerHeight;cv.width=w*DPR;cv.height=h*DPR;
+const bt=mode==="battle"&&PS.length>1;VP=bt?(w>=h?[{x:0,y:0,w:w/2,h},{x:w/2,y:0,w:w/2,h}]:[{x:0,y:0,w,h:h/2},{x:0,y:h/2,w,h:h/2}]):[{x:0,y:0,w,h}];
+VP.forEach((v,i)=>{Object.assign($("#qv"+i).style,{left:v.x+"px",top:v.y+"px",width:v.w+"px",height:v.h+"px"});const c=$("#c"+i);Object.assign(c.style,{left:v.x+"px",top:v.y+"px",width:v.w+"px",height:v.h+"px"});c.classList.toggle("sm",bt)})}
+addEventListener("resize",layout);
+function ctlShow(on){[0,1].forEach(i=>{$("#c"+i).style.display=on&&touch&&VP[i]&&built?"flex":"none"})}
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(tt);tt=setTimeout(()=>e.style.display="none",2400)}
+function modal(h){$("#ov").className="";$("#card").className="";$("#card").innerHTML=h}
+function hide(){$("#ov").className="h"}
+const fm=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+
+/* ---------- MENU ---------- */
+function qhide(){[0,1].forEach(i=>$("#qv"+i).style.display="none")}
+let hPrev=null,hT=0;
+$("#home").onclick=()=>{if(hPrev!==null)return;hPrev=st;hT=Date.now();st="pause";$("#hc").style.display="flex"};
+$("#hn").onclick=()=>{if(hPrev===null)return;st=hPrev;hPrev=null;T0+=Date.now()-hT;$("#hc").style.display="none"};
+$("#hy").onclick=()=>{hPrev=null;$("#hc").style.display="none";clearInterval(bgmT);try{speechSynthesis.cancel()}catch(e){}showMenu()};
+function showMenu(){qhide();st="menu";built=false;lv=0;PS=[];layout();ctlShow(0);
+modal(`<svg class="rk" viewBox="0 0 64 96" width="54" aria-hidden="true"><path d="M32 4C46 18 48 44 44 70H20C16 44 18 18 32 4Z" fill="#fff" stroke="#6c3cff" stroke-width="3"/><circle cx="32" cy="36" r="9" fill="#7ee8ff" stroke="#6c3cff" stroke-width="3"/><path d="M20 56L6 78L22 72ZM44 56L58 78L42 72Z" fill="#ff5d8f"/><path d="M26 74Q32 96 38 74Z" fill="#ffb300"/></svg>
+<h1>Petualangan Seni Budaya</h1><p>Kelas 4 SD. Sundul kotak emas, jawab soal, capai gerbang bintang!</p>
+<div class="modes"><button class="mode" data-m="single">🧑‍🚀 Sendirian<small>1 siswa / 1 kelompok</small></button><button class="mode" data-m="battle">⚔️ Battle 1 vs 1<small>layar terbagi 2, main bersamaan</small></button></div>
+<input id="n1" maxlength="30" autocomplete="off"><input id="n2" maxlength="30" autocomplete="off">
+<button class="btn" id="go">🚀 Mulai Petualangan</button>
+<p id="hint" style="font-size:14px"></p>`);
+const sel=m=>{mode=m;document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("sel",b.dataset.m===m));$("#n1").placeholder=m==="single"?"Nama siswa / nama kelompok":"Nama Pemain 1";const n=$("#n2");n.style.display=m==="single"?"none":"block";n.placeholder="Nama Pemain 2";$("#hint").textContent=m==="single"?"Keyboard: ← → atau A D untuk jalan, Spasi / ↑ / W untuk lompat. Layar sentuh: pakai tombol di layar.":"Pemain 1: A D W. Pemain 2: ← → ↑. Layar sentuh: tiap pemain punya tombol di setengah layarnya."};
+document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>sel(b.dataset.m));sel(mode);$("#go").onclick=begin}
+
+function begin(){ac();const a=$("#n1").value.trim(),b=$("#n2").value.trim();
+const names=mode==="single"?[a||"Siswa"]:[a||"Pemain 1",b||"Pemain 2"];
+PS=names.map(nm=>({nm,k:{l:0,r:0,j:0},lives:3,sc:0,log:[{c:0,w:0},{c:0,w:0},{c:0,w:0}],fin:false,dead:false}));
+T0=Date.now();layout();bgm();startLevel(0)}
+
+function startLevel(i){qhide();PS.forEach(p=>p.q=0);lv=i;const L=LV[i];
+PS.forEach(p=>{if(p.dead)return;const SO=[],MV=[];
+L.g.forEach(([a,b])=>SO.push({x:a,y:380,w:b-a,h:200,k:"g"}));
+L.p.forEach(([x,y,w])=>SO.push({x,y,w,h:16,k:"p"}));
+L.m.forEach(([x,y,w,a])=>{const m={x,x0:x,y,w,h:16,k:"m",a,dx:0};SO.push(m);MV.push(m)});
+p.BX=L.b.map(x=>({x,y:250,w:32,h:32,k:"b",used:false}));SO.push(...p.BX);
+p.SO=SO;p.MV=MV;p.EN=L.e.map(x=>({x,x0:x,y:352,w:28,h:28,d:1,dead:false}));
+p.GX=L.w-120;p.CP=60;p.camx=0;p.fin=false;p.P={x:60,y:300,w:24,h:32,vx:0,vy:0,on:false,f:1,inv:0,ride:null};p.k.l=p.k.r=p.k.j=0});
+st="intro";built=true;ctlShow(0);
+const ct=mode==="battle"?"Pemain 1: A D W · Pemain 2: ← → ↑":"Jalan: ← → / A D · Lompat: Spasi";
+modal(`<h2>${L.n}</h2><p>${L.t}</p><p><b>Tingkat kesulitan: ${DF[i].lb}</b><br><small>${DF[i].tip}</small></p><p>Sundul kotak emas ? dari bawah, injak alien, hindari jurang, lalu masuk ke gerbang!</p><p style="font-size:14px">${ct}</p><button class="btn" id="ok">▶ Mulai!</button>`);
+$("#ok").onclick=()=>{hide();st="play";ctlShow(1)}}
+
+/* ---------- KUIS ---------- */
+function openBox(p,b){b.used=true;const bt=mode==="battle"&&PS.length>1,pi=PS.indexOf(p);
+if(bt){p.k.l=p.k.r=p.k.j=0;p.q=1}else{st="quiz";PS.forEach(x=>x.k.l=x.k.r=x.k.j=0)}
+p.CP=Math.max(60,b.x-60);sfx.coin();
+/* Battle: tiap pemain mendapat urutan soal berbeda (pemain 2 digeser 5 soal) */
+const n=p.BX.filter(x=>x.used).length-1,q=QS[lv][(n+(bt?pi*5:0))%10];
+const o=q[1].map((t,i)=>({t,i})).sort(()=>Math.random()-.5);
+const h=`<div class="who">🎤 ${esc(p.nm)}, jawab soal ini!</div><h2 class="q">${q[0]}</h2>`+o.map(x=>`<button class="opt" data-i="${x.i}">${x.t}</button>`).join("")+`<div class="fb"></div>`;
+let ct;if(bt){ct=$("#qc"+pi);ct.className="qc";ct.innerHTML=h;$("#qv"+pi).style.display="flex"}else{modal(h);ct=$("#card")}
+ct.querySelectorAll(".opt").forEach(e=>e.onclick=()=>ans(p,+e.dataset.i,q,ct,bt))}
+function ans(p,i,q,ct,bt){ct.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const j=+b.dataset.i;if(j===0)b.classList.add("ok");else if(j===i)b.classList.add("no")});
+const ok=i===0,pts=lv===2?150:100;let msg;
+if(ok){p.log[lv].c++;p.sc+=pts;p.lives=Math.min(5,p.lives+DF[lv].bn);burst();sfx.win();say("Great!");msg=`<p class="g">🌟 Great! +${pts} poin${DF[lv].bn?" dan +1 nyawa":""}</p>`}
+else{p.log[lv].w++;ct.classList.add("shake");sfx.hurt();say("Sorry!");msg=`<p class="r">😅 Sorry! Jawaban yang benar ada di warna hijau.</p>`}
+ct.querySelector(".fb").innerHTML=msg+`<p>💡 ${q[2]}</p><button class="btn nx">Lanjut ▶</button>`;
+ct.querySelector(".nx").onclick=()=>{if(bt){$("#qv"+PS.indexOf(p)).style.display="none";p.q=0}else{hide();st="play"}}}
+function burst(){const w=cv.width,h=cv.height;for(let i=0;i<90;i++)parts.push({x:Math.random()*w,y:-Math.random()*h*.3,vx:(Math.random()-.5)*3*DPR,vy:(2+Math.random()*4)*DPR,c:["#ffd23f","#ff5d8f","#7ee8ff","#7cffb0","#fff"][i%5]})}
+
+/* ---------- LOGIKA ---------- */
+function hurt(p,fall){const P=p.P;p.lives--;sfx.hurt();if(p.lives<=0){p.dead=p.fin=true;toast(p.nm+": nyawa habis");lvEnd();return}if(fall){P.x=p.CP;P.y=300;P.vx=P.vy=0}else P.vy=-8;P.inv=120}
+function done(p){p.fin=true;sfx.win();p.sc+=200;const first=PS.filter(x=>x.fin&&!x.dead).length===1;if(first&&PS.length>1){p.sc+=100;toast("🏁 "+p.nm+" tercepat sampai gerbang! +100")}else toast("🏁 "+p.nm+" sampai gerbang!");lvEnd()}
+function lvEnd(){if(!PS.every(p=>p.fin))return;if(PS.every(p=>p.dead)){finish(false);return}
+if(lv<2){st="lvdone";ctlShow(0);modal(`<h2>🎉 Level selesai!</h2><p>Bonus +200 poin untuk yang sampai gerbang</p><p>`+PS.map(p=>esc(p.nm)+": ⭐"+p.sc).join(" · ")+`</p><button class="btn" id="ok">Level berikutnya ▶</button>`);$("#ok").onclick=()=>startLevel(lv+1)}else finish(true)}
+function upd(p){const P=p.P,k=p.k,hit=s=>P.x<s.x+s.w&&P.x+P.w>s.x&&P.y<s.y+s.h&&P.y+P.h>s.y;
+p.MV.forEach(m=>{const nx=m.x0+Math.sin(T/DF[lv].ms)*m.a;m.dx=nx-m.x;m.x=nx});
+const ax=k.r-k.l;P.vx=ax*3.4;if(ax)P.f=ax;
+if(k.j&&P.on){P.vy=-12.8;P.on=false;sfx.jump()}
+P.vy=Math.min(P.vy+.62,14);
+if(P.ride)P.x+=P.ride.dx;
+P.x+=P.vx;P.x=Math.max(0,Math.min(P.x,LV[lv].w-P.w));
+p.SO.forEach(s=>{if(hit(s))P.x=P.x+P.w/2<s.x+s.w/2?s.x-P.w:s.x+s.w});
+P.y+=P.vy;P.on=false;P.ride=null;
+for(const s of p.SO){if(hit(s)){if(P.vy>0){P.y=s.y-P.h;P.vy=0;P.on=true;if(s.k==="m")P.ride=s}else{P.y=s.y+s.h;P.vy=0;if(s.k==="b"&&!s.used){openBox(p,s);return}}}}
+if(P.inv>0)P.inv--;
+for(const e of p.EN){if(e.dead)continue;e.x+=e.d*DF[lv].es;if(Math.abs(e.x-e.x0)>90)e.d*=-1;
+if(P.x<e.x+e.w&&P.x+P.w>e.x&&P.y<e.y+e.h&&P.y+P.h>e.y){if(P.vy>0&&P.y+P.h-P.vy<=e.y+10){e.dead=true;P.vy=-9;p.sc+=50;sfx.stomp()}else if(P.inv<=0){hurt(p,false);if(p.fin)return}}}
+if(P.y>600){hurt(p,true);return}
+if(P.x>p.GX){if(p.BX.every(b=>b.used))done(p);else{toast("Buka dulu semua Kotak Pertanyaan ?");P.x=p.GX-30}}}
+
+/* ---------- LAPORAN ---------- */
+function rep(p){const R=p.log.map(x=>{const n=x.c+x.w;return{c:x.c,w:x.w,n,p:n?Math.round(x.c/n*100):0}});
+const A=R.reduce((s,x)=>s+x.c,0),N=R.reduce((s,x)=>s+x.n,0),pa=N?A/N*100:0;
+let pr=pa>=80&&R[2].p>=60&&R[2].n>=3?"Sangat Mahir (Siap Pengayaan)":pa>=60?"Berkembang Sesuai Harapan":"Perlu Bimbingan";
+if(R[1].n&&R[1].p<60)pr+=" – Perlu Bimbingan pada Materi Aplikasi";if(R[2].n&&R[2].p<60)pr+=" – Perlu Bimbingan pada Materi HOTS";return{R,pr}}
+const NL=["Level 1 (C1 – Pemahaman Dasar)","Level 2 (C2 & C3 – Aplikasi Konsep)","Level 3 (HOTS – Penalaran Kritis)"];
+function finish(win){st="over";ctlShow(0);clearInterval(bgmT);const tm=fm(Date.now()-T0),ml=mode==="single"?"Sendirian":"Battle 1 vs 1";
+let wn="";if(PS.length>1)wn=PS[0].sc===PS[1].sc?"Hasil: Seri!":"Pemenang: "+PS[PS[0].sc>PS[1].sc?0:1].nm;
+const RS=PS.map(rep);
+modal(`<h2>${win?"🏆 Misi Selesai!":"💫 Permainan Berakhir"}</h2><p>${ml} · ⏱ ${tm}</p>${wn?`<h2>🥇 ${esc(wn)}</h2>`:""}<div class="pbs">`+PS.map((p,i)=>`<div class="pb" style="border-color:${PC[i]};background:${PC[i]}1a"><h2 style="color:${PC[i]}">${esc(p.nm)} · ⭐ ${p.sc}</h2>`+RS[i].R.map((x,j)=>`<div class="row"><b>${NL[j]}</b><div class="bar"><i style="width:${x.p}%"></i></div><span>${x.c} benar / ${x.w} salah (${x.p}%)</span></div>`).join("")+`<div class="pred">${esc(RS[i].pr)}</div></div>`).join("")+
+`</div><button class="btn" id="again">🔁 Main Lagi</button>`);
+$("#again").onclick=showMenu}
+
+/* ---------- GAMBAR ---------- */
+const circ=(x,y,r,c)=>{cx.fillStyle=c;cx.beginPath();cx.arc(x,y,r,0,6.3);cx.fill()};
+const PL=[["#ff9ad5","#8a2be2"],["#7ee8ff","#1f6fb2"],["#ffd36e","#e0702b"]];
+function bg(cm){const i=built?lv:0,L=LV[i];let g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,L.bg[0]);g.addColorStop(1,L.bg[1]);cx.fillStyle=g;cx.fillRect(0,0,W,H);
+if(i===1){[["#ff4fd8",.2,.3],["#35e0ff",.7,.6],["#a06bff",.45,.8]].forEach(([c,x,y])=>{const r=cx.createRadialGradient(W*x,H*y,0,W*x,H*y,W*.35);r.addColorStop(0,c+"55");r.addColorStop(1,c+"00");cx.fillStyle=r;cx.fillRect(0,0,W,H)})}
+if(i===2){cx.strokeStyle="#7ee8ff22";cx.lineWidth=2*DPR;for(let x=-(cm*S*.3%(120*S));x<W;x+=120*S){cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,H);cx.stroke()}for(let k=0;k<6;k++){cx.fillStyle=(k+Math.floor(T/60))%3?"#7ee8ff33":"#ffd23f66";cx.fillRect(((k*310*S-cm*S*.3)%(W+200)+W+200)%(W+200)-100,H*.12+k%3*H*.1,40*S,22*S)}}
+for(let k=0;k<80;k++){const x=((k*137.5-cm*S*(.08+k%3*.06))%W+W)%W,y=(k*61.8%100)/100*H,z=(1+k%3)*DPR;cx.globalAlpha=.4+.6*Math.abs(Math.sin(T/25+k));cx.fillStyle="#fff";cx.fillRect(x,y,z,z)}cx.globalAlpha=1;
+if(i<2)for(let j=0;j<3;j++){const R=W*1.5,x=(((j*520+200-cm*(.15+j*.05))*S)%R+R)%R-W*.2,y=H*(.2+.22*j),r=S*(28+j*20),rg=cx.createRadialGradient(x-r*.3,y-r*.3,r*.1,x,y,r);rg.addColorStop(0,PL[j][0]);rg.addColorStop(1,PL[j][1]);cx.fillStyle=rg;cx.beginPath();cx.arc(x,y,r,0,6.3);cx.fill();if(j===1){cx.strokeStyle="#fff8";cx.lineWidth=4*DPR;cx.beginPath();cx.ellipse(x,y,r*1.6,r*.4,-.4,0,6.3);cx.stroke()}}}
+function world(p){const L=LV[lv],P=p.P;
+p.SO.forEach(s=>{if(s.k==="b"){cx.fillStyle=s.used?"#8a7f6a":"#ffc400";cx.fillRect(s.x,s.y,32,32);cx.strokeStyle="#7a5200";cx.lineWidth=3;cx.strokeRect(s.x,s.y,32,32);if(!s.used){cx.fillStyle="#fff";cx.font="bold 24px sans-serif";cx.textAlign="center";cx.fillText("?",s.x+16,s.y+25)}}
+else{cx.fillStyle=L.c[1];cx.fillRect(s.x,s.y,s.w,s.h);cx.fillStyle=L.c[0];cx.fillRect(s.x,s.y,s.w,10);if(s.k==="g"){cx.fillStyle="#0003";for(let x=s.x+30;x<s.x+s.w-10;x+=60){cx.beginPath();cx.arc(x,s.y+40,7,0,6.3);cx.fill()}}}});
+const op=p.BX.every(b=>b.used),GX=p.GX;cx.fillStyle=op?"#ffd23f":"#777";cx.fillRect(GX,262,8,118);cx.fillRect(GX+60,262,8,118);cx.fillRect(GX,254,68,14);
+if(op){cx.fillStyle="#7cffb055";cx.fillRect(GX+8,268,52,112)}cx.fillStyle="#fff";cx.font="bold 13px sans-serif";cx.textAlign="center";cx.fillText("GERBANG",GX+34,246);
+p.EN.forEach(e=>{if(e.dead)return;const b=Math.sin(T/8+e.x)*2;cx.strokeStyle="#2c8f3a";cx.lineWidth=2;cx.beginPath();cx.moveTo(e.x+14,e.y+4+b);cx.lineTo(e.x+14,e.y-6);cx.stroke();circ(e.x+14,e.y-7,3,"#ff4d6d");cx.fillStyle="#5be26a";cx.beginPath();cx.ellipse(e.x+14,e.y+16+b,15,13,0,0,6.3);cx.fill();circ(e.x+9,e.y+13+b,4,"#fff");circ(e.x+19,e.y+13+b,4,"#fff");circ(e.x+9+e.d,e.y+13+b,2,"#000");circ(e.x+19+e.d,e.y+13+b,2,"#000")});
+if(p.dead||(P.inv>0&&Math.floor(T/4)%2))return;
+const f=P.f,x=P.x,y=P.y,w=Math.sin(T/4)*(P.vx&&P.on?4:0);
+const pc=PC[Math.max(0,PS.indexOf(p))];cx.fillStyle="#ff8a1f";cx.fillRect(f>0?x-4:x+P.w-2,y+10,6,14);
+cx.fillStyle="#3b3b78";cx.fillRect(x+4,y+24,6,8+w/2);cx.fillRect(x+14,y+24,6,8-w/2);
+cx.fillStyle=PS.length>1?pc:"#fff";cx.beginPath();cx.roundRect(x+2,y+12,20,15,5);cx.fill();
+circ(x+12,y+9,10,PS.length>1?pc:"#fff");cx.fillStyle="#2a2a6a";cx.beginPath();cx.ellipse(x+12+f*3,y+9,6,5,0,0,6.3);cx.fill();circ(x+12+f*4,y+7,1.5,"#9ff");
+cx.fillStyle="#fff";cx.fillRect(x+8,y+16,8,4);if(PS.length>1){cx.fillStyle=pc;cx.font="bold 12px sans-serif";cx.textAlign="center";cx.fillText("▼ "+p.nm.slice(0,10),x+12,y-8)}}
+function hudp(p){const fs=14*DPR;cx.font=`bold ${fs}px "Trebuchet MS",sans-serif`;cx.textAlign="left";
+const l1=p.nm+"  "+"❤".repeat(Math.max(0,p.lives))+"  ⭐"+p.sc,l2=LV[lv].n+"  ⏱ "+fm(Date.now()-T0);
+[[l1,8*DPR],[l2,36*DPR]].forEach(([t,y])=>{const w=cx.measureText(t).width+16*DPR;cx.fillStyle=PS.length>1?PC[PS.indexOf(p)]:"#000a";cx.beginPath();cx.roundRect(8*DPR,y,w,24*DPR,12*DPR);cx.fill();cx.fillStyle="#fff";cx.fillText(t,16*DPR,y+17*DPR)});
+if(p.fin){cx.textAlign="center";cx.font=`bold ${22*DPR}px "Trebuchet MS",sans-serif`;const t=p.dead?"💥 Nyawa habis":"✅ Selesai! Menunggu pemain lain…";cx.fillStyle="#000b";cx.fillRect(0,H*.4,W,40*DPR);cx.fillStyle="#fff";cx.fillText(t,W/2,H*.4+28*DPR)}}
+function draw(){cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);
+const vs=built?VP:[{x:0,y:0,w:innerWidth,h:innerHeight}];
+vs.forEach((v,i)=>{cx.save();cx.beginPath();cx.rect(v.x*DPR,v.y*DPR,v.w*DPR,v.h*DPR);cx.clip();cx.translate(v.x*DPR,v.y*DPR);
+W=v.w*DPR;H=v.h*DPR;S=Math.min(H/450,W/640);OY=(H/S-450)/2;
+if(built&&PS[i]){const p=PS[i],vw=W/S;p.camx=Math.max(0,Math.min(p.P.x-vw*.4,LV[lv].w-vw));bg(p.camx);cx.save();cx.translate(-p.camx*S,OY*S);cx.scale(S,S);world(p);cx.restore();hudp(p)}else bg(mcam);
+cx.restore()});
+if(built&&VP.length>1){cx.fillStyle="#fff";const a=VP[1];if(a.x>0)cx.fillRect(a.x*DPR-2,0,4,cv.height);else cx.fillRect(0,a.y*DPR-2,cv.width,4)}
+cx.setTransform(1,0,0,1,0,0);parts.forEach(p=>{cx.fillStyle=p.c;cx.fillRect(p.x,p.y,8*DPR,5*DPR)})}
+function step(){T++;$("#home").style.display=built&&st!=="menu"&&st!=="over"?"block":"none";if(!built)mcam+=.6;
+if(st==="play")for(const p of PS){if(st!=="play")break;if(!p.fin&&!p.q)upd(p)}
+parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05*DPR});parts=parts.filter(p=>p.y<cv.height)}
+let last=0,acc=0;
+function loop(t){requestAnimationFrame(loop);acc+=Math.min(t-last,100);last=t;while(acc>=16.67){acc-=16.67;step()}draw()}
+showMenu();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
